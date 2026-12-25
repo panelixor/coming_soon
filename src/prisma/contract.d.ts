@@ -20,7 +20,7 @@ import type {
 export type StorageHash =
   StorageHashBase<'ac90d8f5010111e9dce070c037a4c63790d06d40123960a2e41c4d31c5e06804'>;
 export type ExecutionHash =
-  ExecutionHashBase<'96c67644485600293dbbbba2945f36a661749fe1adcc392f205c266b98ecef60'>;
+  ExecutionHashBase<'14a63770df5715989d2b5ec89395fcebabb13232a8ec7f7505649a143eafade6'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -521,6 +521,11 @@ type ContractBase = Omit<
     readonly mutations: {
       readonly defaults: readonly [
         {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
           readonly onUpdate: {
             readonly id: 'timestampNow';
             readonly kind: 'generator';

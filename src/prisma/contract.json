@@ -180,10 +180,17 @@
     "storageHash": "ac90d8f5010111e9dce070c037a4c63790d06d40123960a2e41c4d31c5e06804"
   },
   "execution": {
-    "executionHash": "96c67644485600293dbbbba2945f36a661749fe1adcc392f205c266b98ecef60",
+    "executionHash": "14a63770df5715989d2b5ec89395fcebabb13232a8ec7f7505649a143eafade6",
     "mutations": {
       "defaults": [
         {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
           "onUpdate": {
             "id": "timestampNow",
             "kind": "generator",
