@@ -135,6 +135,10 @@
                 "isDeleted": {
                   "codecId": "pg/bool@1",
                   "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
                   "nullable": false
                 },
                 "updatedAt": {
@@ -173,7 +177,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "85ba755f5d42c38db8ce20e3d4ddcaff886d3f9221a427c44cb4053f3614f954"
+    "storageHash": "ac90d8f5010111e9dce070c037a4c63790d06d40123960a2e41c4d31c5e06804"
   },
   "execution": {
     "executionHash": "96c67644485600293dbbbba2945f36a661749fe1adcc392f205c266b98ecef60",
