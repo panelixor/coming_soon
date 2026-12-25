@@ -6,6 +6,7 @@ export const siteConfig: Record<string, siteTypes> = {
         logoUrl: "",
         faviconUrl: "",
         bgColor: "",
+        textColor: "",
         newsletters: true,
     },
     "securopass.com": {
@@ -13,6 +14,7 @@ export const siteConfig: Record<string, siteTypes> = {
         logoUrl: "",
         faviconUrl: "",
         bgColor: "",
+        textColor: "",
         newsletters: false,
     },
     "panelixor.com": {
@@ -20,6 +22,7 @@ export const siteConfig: Record<string, siteTypes> = {
         logoUrl: "",
         faviconUrl: "",
         bgColor: "",
+        textColor: "",
         newsletters: true,
     }
 }
