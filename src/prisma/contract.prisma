@@ -6,7 +6,7 @@ capabilities {
 }
 
 model subscriptions {
-  id String @id @default(autoincrement())
+  id String @id @default(sql`gen_random_uuid()`)
   email String @unique
   domain String
   isDeleted Boolean @default(false)

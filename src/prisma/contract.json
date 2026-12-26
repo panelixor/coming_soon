@@ -127,7 +127,7 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "default": {
-                    "expression": "autoincrement()",
+                    "expression": "gen_random_uuid()",
                     "kind": "function"
                   },
                   "nullable": false
@@ -177,7 +177,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ac90d8f5010111e9dce070c037a4c63790d06d40123960a2e41c4d31c5e06804"
+    "storageHash": "3fa6200d8e4f66e5a3df383d40a98062cb8eb3ade9630decb7ec2d039776d591"
   },
   "execution": {
     "executionHash": "14a63770df5715989d2b5ec89395fcebabb13232a8ec7f7505649a143eafade6",
