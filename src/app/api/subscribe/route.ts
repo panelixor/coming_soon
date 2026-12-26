@@ -9,9 +9,16 @@ export async function POST(request: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   if (!domaindata.newsletters)
     return Response.json({ error: "Unauthorized" }, { status: 401 });
-  const created = await db.orm.public.subscriptions.create({
-    email: res.email,
-    domain: host
+  const email = String(res.email ?? "").trim().toLowerCase();
+  const getEmail = await db.orm.public.subscriptions.where({
+    email,
+    domain: host,
   })
-  return Response.json({ message: "Created Successfully", email: created.email }, { status: 201 });
+  if (!getEmail) {
+    await db.orm.public.subscriptions.create({
+      email,
+      domain: host
+    })
+  }
+  return Response.json({ message: "Created Successfully", email }, { status: 201 });
 }
