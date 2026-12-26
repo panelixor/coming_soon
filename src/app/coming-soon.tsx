@@ -30,6 +30,10 @@ export default function ComingSoon({ site }: { site: siteTypes }) {
       setError(true);
     } finally {
       setLoading(false);
+      setEmail("");
+      setTimeout(() => {
+        setMsg("");
+      }, 10000)
     }
   };
 
