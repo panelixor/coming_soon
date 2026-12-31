@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DataTable } from "./data-table";
 
@@ -21,11 +21,10 @@ export default function DashboardPage() {
   const router = useRouter();
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [loading, setLoading] = useState(true);
-  const requestedRef = useRef(false);
 
   useEffect(() => {
-    if (requestedRef.current) return;
-    requestedRef.current = true;
+    const controller = new AbortController();
+    const { signal } = controller;
 
     async function load() {
       const token = getTokenFromCookie();
@@ -40,79 +39,56 @@ export default function DashboardPage() {
         const validateRes = await fetch("/api/validate", {
           method: "POST",
           headers,
+          signal,
         });
-        if (!validateRes.ok) {
-          router.replace("/auth");
-          return;
-        }
+        if (!validateRes.ok) throw new Error("validate failed");
 
         const dataRes = await fetch("/api/data", {
           method: "POST",
           headers,
+          signal,
         });
-        if (!dataRes.ok) {
-          router.replace("/auth");
-          return;
-        }
+        if (!dataRes.ok) throw new Error("data failed");
 
         const json = (await dataRes.json()) as { data: Subscription[] };
+        if (signal.aborted) return;
+
         setSubscriptions(json.data ?? []);
         setLoading(false);
       } catch {
+        if (signal.aborted) return;
         router.replace("/auth");
       }
     }
 
     load();
+    return () => controller.abort();
   }, [router]);
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <p className="text-sm text-black font-bold">Loading…</p>
+      <main className="flex min-h-screen items-center justify-center bg-white">
+        <p className="text-sm font-bold text-black">Loading…</p>
       </main>
     );
   }
 
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold mb-4 text-center text-black">
+    <main className="min-h-screen bg-white p-6">
+      <h1 className="mb-4 text-center text-2xl font-bold text-black">
         Subscriptions
       </h1>
-        <div className="grid w-full grid-cols-3 gap-4 px-6 my-8">
-        <div
-          key="total"
-          className="rounded-2xl bg-white p-4 text-center border-2 border-black"
-        >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500">
-            Total
-          </p>
-          <p className="text-5xl font-bold leading-none text-gray-900">
-            {subscriptions.length ?? 0}
-          </p>
-        </div>
-        <div
-          key="subscribed"
-          className="rounded-2xl bg-white p-4 text-center border-2 border-black"
-        >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500">
-            Subscribed
-          </p>
-          <p className="text-5xl font-bold leading-none text-gray-900">
-            {subscriptions.filter((val) => val.isDeleted === false).length}
-          </p>
-        </div>
-        <div
-          key="unsubscribed"
-          className="rounded-2xl bg-white p-4 text-center border-2 border-black"
-        >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500">
-            Unsubscribed
-          </p>
-          <p className="text-5xl font-bold leading-none text-gray-900">
-            {subscriptions.filter((val) => val.isDeleted === true).length}
-          </p>
-        </div>
+
+      <div className="my-8 grid w-full grid-cols-3 gap-4 px-6">
+        <StatCard label="Total" value={subscriptions.length} />
+        <StatCard
+          label="Subscribed"
+          value={subscriptions.filter((s) => !s.isDeleted).length}
+        />
+        <StatCard
+          label="Unsubscribed"
+          value={subscriptions.filter((s) => s.isDeleted).length}
+        />
       </div>
 
       {subscriptions.length === 0 ? (
@@ -123,5 +99,16 @@ export default function DashboardPage() {
         <DataTable data={subscriptions} />
       )}
     </main>
+  );
+}
+
+function StatCard({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-2xl border-2 border-black bg-white p-4 text-center">
+      <p className="mb-2 text-sm font-medium uppercase tracking-wider text-gray-500">
+        {label}
+      </p>
+      <p className="text-5xl font-bold leading-none text-gray-900">{value}</p>
+    </div>
   );
 }
