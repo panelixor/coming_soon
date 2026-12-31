@@ -12,10 +12,17 @@ cd coming_soon
 npm ci
 ```
 
+### Generating Password
+```
+bun run hashpwd [password]
+```
+You will need to put password in next step till then save it!
 ### Environment Variables
 Create `.env` in root directory 
 ```
 DATABASE_URL=
+PASSWORD=
+JWT_SECRET=
 ```
 ### Setting Up Database
 ```
