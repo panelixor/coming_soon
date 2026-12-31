@@ -2,10 +2,13 @@
 
 A coming soon site but it can handle multiple upcoming website with supporting waitlist
 
-### Prerequisites
+### Reviewer ?
+- Password :- `hackclub`
+
+## Prerequisites
 - Nodejs Installed
 
-### Installation
+## Installation
 ```
 git clone https://github.com/panelixor/coming_soon.git
 cd coming_soon
