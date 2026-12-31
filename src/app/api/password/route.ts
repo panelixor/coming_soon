@@ -34,6 +34,13 @@ export async function POST(request: Request) {
         return Response.json({ message: "Unauthorized", success: false }, { status: 401 });
     else {
         const token = await gen(host)
-        return Response.json({ message: "Success", success: true, token: token }, { status: 200 });
+        const response = Response.json({ message: "Success", success: true, token: token }, { status: 200 });
+        response.headers.append(
+            "Set-Cookie",
+            `token=${token}; Path=/; Max-Age=3600; SameSite=Lax${
+                process.env.NODE_ENV === "production" ? "; Secure" : ""
+            }`
+        );
+        return response;
     }
 }
