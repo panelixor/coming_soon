@@ -25,12 +25,4 @@ export const siteConfig: Record<string, siteTypes> = {
         textColor: "black",
         newsletters: true,
     },
-    "localhost": {
-        name: "SecuroPass",
-        logoUrl: "https://user-cdn.hackclub-assets.com/01a2b205-6aeb-7032-ba5e-9072b985f2e4/securopass-3.png",
-        faviconUrl: "https://user-cdn.hackclub-assets.com/01a2b205-6aeb-7032-ba5e-9072b985f2e4/securopass-3.png",
-        bgColor: "#FBDDC1",
-        textColor: "#CC3F4D",
-        newsletters: true,
-    }
 }
