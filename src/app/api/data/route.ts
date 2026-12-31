@@ -29,8 +29,12 @@ export async function POST(request: Request) {
     const domaindata = siteConfig[host] ?? null;
     if (!domaindata.newsletters)
         return Response.json({ message: "Fetched Successfully", data: [] }, { status: 200 });
-    const data = db.orm.public.subscriptions.where({
-        domain: host,
-    }) ?? [];
+    const data = await db.orm.public.subscriptions
+        .select("email", "domain", "isDeleted", "createdAt", "updatedAt")
+        .where({
+            domain: host
+        })
+        .all() ?? []
+        
     return Response.json({ message: "Fetched Successfully", data }, { status: 200 });
 }

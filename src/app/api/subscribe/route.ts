@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const getEmail = await db.orm.public.subscriptions.where({
     email,
     domain: host,
-  })
+  }).first()
   if (!getEmail) {
     await db.orm.public.subscriptions.create({
       email,
