@@ -4,6 +4,7 @@ A coming soon site but it can handle multiple upcoming website with supporting w
 
 ### Reviewer ?
 - Password :- `hackclub`
+- Dashboard Page :- `/auth`
 
 ## Prerequisites
 - Nodejs Installed
