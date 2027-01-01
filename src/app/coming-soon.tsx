@@ -97,6 +97,9 @@ export default function ComingSoon({ site }: { site: siteTypes }) {
               placeholder="Enter your email"
               disabled={loading}
               aria-label="email_address"
+              style={{
+                color: site.bgColor
+              }}
               className="email-input h-11 min-w-0 flex-1 bg-transparent px-4 text-[15px] border border-none focus:outline-none"
             />
             <button
